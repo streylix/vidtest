@@ -1,0 +1,24 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: ./compose/Dockerfile
+    image: qwen3vl-web:dev
+    volumes:
+      - ./app:/app
+      - ./models:/models
+      - ./:/videos:ro
+    ports:
+      - "6742:8001"
+    environment:
+      MODEL_PATH: /models/Qwen3-VL-4B-Instruct
+      HF_HOME: /models/.cache
+      TRANSFORMERS_CACHE: /models/.cache
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

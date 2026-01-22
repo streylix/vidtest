@@ -1,0 +1,8 @@
+#Development requirements
+#This file includes both production and development dependencies
+#Include production requirements
+-r requirements.txt
+
+#Development-only packages
+black==25.1.0
+watchdog==6.0.0
